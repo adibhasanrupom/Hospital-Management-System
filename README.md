@@ -42,7 +42,7 @@ see own bills and pay them (cash, card or mobile), edit own profile.
 - resources/templates - html pages
 - resources/static/css - css file
 
-## Database
+## Database 
 
 Data is saved in the `data` folder, so it stays after restart.
 To see the tables open http://localhost:8080/h2-console and use
