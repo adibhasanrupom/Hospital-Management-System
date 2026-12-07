@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Pay Bill')}"></head>
+<body>
+
+    <div th:replace="~{fragments :: userNav}"></div>
+
+    <div class="container small-box">
+        <h2>Pay Bill</h2>
+
+        <p>Doctor: <b th:text="${bill.appointment.doctor.info}">Doctor</b></p>
+        <p>Bill Amount: <b th:text="${bill.amount} + ' Tk'">0 Tk</b></p>
+
+        <form th:action="@{/user/bills/pay/{id}(id=${bill.id})}" method="post">
+            <label>Payment Method</label>
+            <select name="method" required>
+                <option value="cash">Cash (no charge)</option>
+                <option value="card">Card (2% charge)</option>
+                <option value="mobile">Mobile Banking (1.5% charge)</option>
+            </select>
+
+            <div class="form-buttons">
+                <button type="submit">Pay</button>
+                <a class="btn btn-grey" th:href="@{/user/bills}">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

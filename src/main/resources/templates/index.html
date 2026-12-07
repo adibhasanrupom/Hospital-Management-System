@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Home')}"></head>
+<body>
+
+    <div class="topbar">
+        <span class="brand">Hospital Management System</span>
+    </div>
+
+    <div class="container small-box">
+        <h2>Welcome</h2>
+        <p>Please select how you want to login.</p>
+
+        <p><a class="btn" th:href="@{/admin/login}">Admin Login</a></p>
+        <p><a class="btn" th:href="@{/login}">Patient Login</a></p>
+
+        <p class="note">New patient? <a th:href="@{/register}">Create an account</a></p>
+    </div>
+
+</body>
+</html>

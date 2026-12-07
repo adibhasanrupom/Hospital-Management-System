@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Appointments')}"></head>
+<body>
+
+    <div th:replace="~{fragments :: adminNav}"></div>
+
+    <div class="container">
+        <h2>Appointments</h2>
+
+        <div th:replace="~{fragments :: messages}"></div>
+
+        <div class="top-row">
+            <a class="btn" th:href="@{/admin/appointments/new}">Add Appointment</a>
+        </div>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            <tr th:each="a : ${appointments}">
+                <td th:text="${a.id}">1</td>
+                <td th:text="${a.patient.name}">Patient</td>
+                <td th:text="${a.doctor.info}">Doctor</td>
+                <td th:text="${a.appointmentDate}">Date</td>
+                <td th:text="${a.timeSlot}">Time</td>
+                <td th:text="${a.reason}">Reason</td>
+                <td th:text="${a.status}">Status</td>
+                <td>
+                    <a class="btn btn-small" th:href="@{/admin/appointments/edit/{id}(id=${a.id})}">Edit</a>
+                    <form class="inline" th:action="@{/admin/appointments/delete/{id}(id=${a.id})}" method="post">
+                        <button class="btn-small btn-red" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(appointments)}">
+                <td colspan="8">No appointment found</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>

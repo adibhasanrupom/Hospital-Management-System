@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Appointment Form')}"></head>
+<body>
+
+    <div th:replace="~{fragments :: adminNav}"></div>
+
+    <div class="container">
+        <h2 th:text="${appointment.id == null} ? 'Add Appointment' : 'Edit Appointment'">Appointment</h2>
+
+        <form th:action="@{/admin/appointments/save}" th:object="${appointment}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <label>Patient</label>
+            <select name="patientId" required>
+                <option value="">-- select --</option>
+                <option th:each="p : ${patients}"
+                        th:value="${p.id}"
+                        th:text="${p.name}"
+                        th:selected="${appointment.patient != null and appointment.patient.id == p.id}">Patient</option>
+            </select>
+
+            <label>Doctor</label>
+            <select name="doctorId" required>
+                <option value="">-- select --</option>
+                <option th:each="d : ${doctors}"
+                        th:value="${d.id}"
+                        th:text="${d.info}"
+                        th:selected="${appointment.doctor != null and appointment.doctor.id == d.id}">Doctor</option>
+            </select>
+
+            <label>Date</label>
+            <input type="date" th:field="*{appointmentDate}" required>
+
+            <label>Time</label>
+            <select name="timeSlot" required>
+                <option th:each="t : ${timeSlots}"
+                        th:value="${t}"
+                        th:text="${t}"
+                        th:selected="${appointment.timeSlot == t}">Time</option>
+            </select>
+
+            <label>Reason</label>
+            <input type="text" th:field="*{reason}">
+
+            <label>Status</label>
+            <select name="status" required>
+                <option th:each="s : ${statusList}"
+                        th:value="${s}"
+                        th:text="${s}"
+                        th:selected="${appointment.status == s}">Status</option>
+            </select>
+
+            <div class="form-buttons">
+                <button type="submit">Save</button>
+                <a class="btn btn-grey" th:href="@{/admin/appointments}">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

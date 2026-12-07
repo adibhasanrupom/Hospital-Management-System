@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin Login')}"></head>
+<body>
+
+    <div class="topbar">
+        <span class="brand">Hospital Management System</span>
+        <div class="links">
+            <a th:href="@{/}">Home</a>
+        </div>
+    </div>
+
+    <div class="container small-box">
+        <h2>Admin Login</h2>
+
+        <div th:replace="~{fragments :: messages}"></div>
+
+        <form th:action="@{/admin/login}" method="post">
+            <label>Username</label>
+            <input type="text" name="username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" required>
+
+            <div class="form-buttons">
+                <button type="submit">Login</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

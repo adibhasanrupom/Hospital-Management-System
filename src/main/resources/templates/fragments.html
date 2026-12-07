@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<!-- head part used by all pages -->
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <title th:text="${title} + ' - Hospital Management'">Hospital Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!-- menu of admin panel -->
+    <div th:fragment="adminNav" class="topbar">
+        <span class="brand">Hospital Management - Admin Panel</span>
+        <div class="links">
+            <a th:href="@{/admin/dashboard}">Dashboard</a>
+            <a th:href="@{/admin/departments}">Departments</a>
+            <a th:href="@{/admin/doctors}">Doctors</a>
+            <a th:href="@{/admin/patients}">Patients</a>
+            <a th:href="@{/admin/appointments}">Appointments</a>
+            <a th:href="@{/admin/bills}">Bills</a>
+            <a th:href="@{/logout}">Logout</a>
+        </div>
+    </div>
+
+    <!-- menu of user panel -->
+    <div th:fragment="userNav" class="topbar">
+        <span class="brand">Hospital Management - Patient Panel</span>
+        <div class="links">
+            <a th:href="@{/user/dashboard}">Dashboard</a>
+            <a th:href="@{/user/appointments}">My Appointments</a>
+            <a th:href="@{/user/bills}">My Bills</a>
+            <a th:href="@{/user/profile}">My Profile</a>
+            <a th:href="@{/logout}">Logout</a>
+        </div>
+    </div>
+
+    <!-- success and error messages -->
+    <div th:fragment="messages">
+        <p class="success" th:if="${success}" th:text="${success}"></p>
+        <p class="error" th:if="${error}" th:text="${error}"></p>
+    </div>
+
+</body>
+</html>

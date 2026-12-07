@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Doctor Form')}"></head>
+<body>
+
+    <div th:replace="~{fragments :: adminNav}"></div>
+
+    <div class="container">
+        <h2 th:text="${doctor.id == null} ? 'Add Doctor' : 'Edit Doctor'">Doctor</h2>
+
+        <form th:action="@{/admin/doctors/save}" th:object="${doctor}" method="post">
+            <input type="hidden" th:field="*{id}">
+
+            <label>Name</label>
+            <input type="text" th:field="*{name}" required>
+
+            <label>Specialization</label>
+            <input type="text" th:field="*{specialization}" required>
+
+            <label>Department</label>
+            <select name="departmentId" required>
+                <option value="">-- select --</option>
+                <option th:each="dep : ${departments}"
+                        th:value="${dep.id}"
+                        th:text="${dep.name}"
+                        th:selected="${doctor.department != null and doctor.department.id == dep.id}">Department</option>
+            </select>
+
+            <label>Phone</label>
+            <input type="text" th:field="*{phone}" required>
+
+            <label>Email</label>
+            <input type="email" th:field="*{email}">
+
+            <label>Fee (Tk)</label>
+            <input type="number" th:field="*{fee}" min="0" step="any" required>
+
+            <div class="form-buttons">
+                <button type="submit">Save</button>
+                <a class="btn btn-grey" th:href="@{/admin/doctors}">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

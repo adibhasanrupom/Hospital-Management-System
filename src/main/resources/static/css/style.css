@@ -1,0 +1,149 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f2f2f2;
+    color: #222;
+}
+
+/* top menu */
+.topbar {
+    background-color: #1f4e79;
+    color: white;
+    padding: 12px 20px;
+    overflow: hidden;
+}
+
+.topbar .brand {
+    float: left;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.topbar .links {
+    float: right;
+}
+
+.topbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 16px;
+    font-size: 14px;
+}
+
+.topbar a:hover {
+    text-decoration: underline;
+}
+
+/* main white box */
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 20px auto;
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #ccc;
+}
+
+.small-box {
+    max-width: 400px;
+    margin-top: 40px;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+/* tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+th, td {
+    border: 1px solid #bbb;
+    padding: 7px;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background-color: #e4e4e4;
+}
+
+/* forms */
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input[type=text],
+input[type=password],
+input[type=number],
+input[type=email],
+input[type=date],
+select {
+    width: 100%;
+    padding: 7px;
+    margin-top: 4px;
+    border: 1px solid #888;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+/* buttons */
+button, .btn {
+    background-color: #1f4e79;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-small {
+    padding: 4px 9px;
+    font-size: 13px;
+}
+
+.btn-red {
+    background-color: #a63232;
+}
+
+.btn-grey {
+    background-color: #777;
+}
+
+form.inline {
+    display: inline;
+}
+
+.form-buttons {
+    margin-top: 18px;
+}
+
+/* messages */
+.success {
+    background-color: #dff0d8;
+    border: 1px solid #9cbf8c;
+    padding: 8px;
+}
+
+.error {
+    background-color: #f2dede;
+    border: 1px solid #c99;
+    padding: 8px;
+}
+
+.note {
+    font-size: 13px;
+    color: #555;
+}
+
+.top-row {
+    margin-bottom: 10px;
+}

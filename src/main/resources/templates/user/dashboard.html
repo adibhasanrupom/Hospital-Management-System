@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Dashboard')}"></head>
+<body>
+
+    <div th:replace="~{fragments :: userNav}"></div>
+
+    <div class="container">
+        <h2>Patient Dashboard</h2>
+        <p>Welcome, <b th:text="${patient.info}">Patient</b></p>
+
+        <table>
+            <tr>
+                <th>My Appointments</th>
+                <td th:text="${totalAppointments}">0</td>
+            </tr>
+            <tr>
+                <th>Pending Appointments</th>
+                <td th:text="${pendingAppointments}">0</td>
+            </tr>
+            <tr>
+                <th>Unpaid Bills</th>
+                <td th:text="${unpaidBills}">0</td>
+            </tr>
+        </table>
+
+        <p><a class="btn" th:href="@{/user/appointments/new}">Book New Appointment</a></p>
+    </div>
+
+</body>
+</html>

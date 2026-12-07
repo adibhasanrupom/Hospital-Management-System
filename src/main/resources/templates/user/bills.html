@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('My Bills')}"></head>
+<body>
+
+    <div th:replace="~{fragments :: userNav}"></div>
+
+    <div class="container">
+        <h2>My Bills</h2>
+
+        <div th:replace="~{fragments :: messages}"></div>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Doctor</th>
+                <th>Appointment Date</th>
+                <th>Amount</th>
+                <th>Payment Method</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            <tr th:each="b : ${bills}">
+                <td th:text="${b.id}">1</td>
+                <td th:text="${b.appointment.doctor.info}">Doctor</td>
+                <td th:text="${b.appointment.appointmentDate}">Date</td>
+                <td th:text="${b.amount}">0</td>
+                <td th:text="${b.paymentMethod}">Method</td>
+                <td th:text="${b.total}">0</td>
+                <td th:text="${b.status}">Status</td>
+                <td>
+                    <a class="btn btn-small" th:if="${b.status == 'Unpaid'}"
+                       th:href="@{/user/bills/pay/{id}(id=${b.id})}">Pay Now</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(bills)}">
+                <td colspan="8">You have no bill</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>

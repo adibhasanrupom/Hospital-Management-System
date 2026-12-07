@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Bill Form')}"></head>
+<body>
+
+    <div th:replace="~{fragments :: adminNav}"></div>
+
+    <div class="container">
+        <h2 th:text="${bill.id == null} ? 'Add Bill' : 'Edit Bill'">Bill</h2>
+
+        <form th:action="@{/admin/bills/save}" method="post">
+            <input type="hidden" name="id" th:value="${bill.id}">
+
+            <label>Appointment</label>
+            <select name="appointmentId" required>
+                <option value="">-- select --</option>
+                <option th:each="a : ${appointments}"
+                        th:value="${a.id}"
+                        th:text="${'#' + a.id + ' - ' + a.patient.name + ' with ' + a.doctor.info + ' (' + a.appointmentDate + ')'}"
+                        th:selected="${bill.appointment != null and bill.appointment.id == a.id}">Appointment</option>
+            </select>
+
+            <label>Amount (Tk)</label>
+            <input type="number" name="amount" min="0" step="any"
+                   th:value="${bill.id != null} ? ${bill.amount} : ''" required>
+
+            <p class="note">The patient will choose the payment method when paying. Card has 2% charge and mobile banking has 1.5% charge.</p>
+
+            <div class="form-buttons">
+                <button type="submit">Save</button>
+                <a class="btn btn-grey" th:href="@{/admin/bills}">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

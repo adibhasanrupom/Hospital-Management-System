@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Departments')}"></head>
+<body>
+
+    <div th:replace="~{fragments :: adminNav}"></div>
+
+    <div class="container">
+        <h2>Departments</h2>
+
+        <div th:replace="~{fragments :: messages}"></div>
+
+        <div class="top-row">
+            <a class="btn" th:href="@{/admin/departments/new}">Add Department</a>
+        </div>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+            <tr th:each="d : ${departments}">
+                <td th:text="${d.id}">1</td>
+                <td th:text="${d.name}">Name</td>
+                <td th:text="${d.description}">Description</td>
+                <td>
+                    <a class="btn btn-small" th:href="@{/admin/departments/edit/{id}(id=${d.id})}">Edit</a>
+                    <form class="inline" th:action="@{/admin/departments/delete/{id}(id=${d.id})}" method="post">
+                        <button class="btn-small btn-red" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(departments)}">
+                <td colspan="4">No department found</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Bills')}"></head>
+<body>
+
+    <div th:replace="~{fragments :: adminNav}"></div>
+
+    <div class="container">
+        <h2>Bills</h2>
+
+        <div th:replace="~{fragments :: messages}"></div>
+
+        <div class="top-row">
+            <a class="btn" th:href="@{/admin/bills/new}">Add Bill</a>
+        </div>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Amount</th>
+                <th>Payment Method</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            <tr th:each="b : ${bills}">
+                <td th:text="${b.id}">1</td>
+                <td th:text="${b.appointment.patient.name}">Patient</td>
+                <td th:text="${b.appointment.doctor.info}">Doctor</td>
+                <td th:text="${b.amount}">0</td>
+                <td th:text="${b.paymentMethod}">Method</td>
+                <td th:text="${b.total}">0</td>
+                <td th:text="${b.status}">Status</td>
+                <td>
+                    <a class="btn btn-small" th:if="${b.status == 'Unpaid'}"
+                       th:href="@{/admin/bills/edit/{id}(id=${b.id})}">Edit</a>
+                    <form class="inline" th:action="@{/admin/bills/delete/{id}(id=${b.id})}" method="post">
+                        <button class="btn-small btn-red" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(bills)}">
+                <td colspan="8">No bill found</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>
